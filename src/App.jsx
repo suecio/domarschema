@@ -331,7 +331,7 @@ function InvoiceReviewModal({ invoice, setInvoice, t }) {
     script.onload = () => {
       const element = document.getElementById('admin-print-invoice-view');
       element.classList.remove('hidden'); element.classList.remove('print:block');
-      const opt = { margin: 10, filename: `Reserakning_${invoice.userName.replace(/\s+/g, '_')}_${new Date(invoice.createdAt).toLocaleDateString('sv-SE')}.pdf`, image: { type: 'jpeg', quality: 0.98 }, html2canvas: { scale: 2, useCORS: true }, jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' } };
+      const opt = { margin: 10, filename: `Reserakning_${invoice.userName.replace(/\s+/g, '_')}_${new Date(invoice.createdAt).toLocaleDateString('sv-SE')}.pdf`, image: { type: 'jpeg', quality: 0.98 }, html2canvas: { scale: 2, useCORS: true, scrollX: 0, scrollY: 0 }, jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' } };
       window.html2pdf().set(opt).from(element).save().then(() => {
         element.classList.add('hidden'); element.classList.add('print:block'); setIsDownloading(false);
       });
@@ -674,7 +674,7 @@ function TravelInvoiceView({ db, appId, locationsData, user, userName, t, myAssi
     script.onload = () => {
       const element = document.getElementById('print-invoice-view');
       element.classList.remove('hidden'); element.classList.remove('print:block');
-      const opt = { margin: 10, filename: `Reserakning_${personalInfo.name.replace(/\s+/g, '_')}_${new Date().toLocaleDateString('sv-SE')}.pdf`, image: { type: 'jpeg', quality: 0.98 }, html2canvas: { scale: 2, useCORS: true }, jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' } };
+      const opt = { margin: 10, filename: `Reserakning_${personalInfo.name.replace(/\s+/g, '_')}_${new Date().toLocaleDateString('sv-SE')}.pdf`, image: { type: 'jpeg', quality: 0.98 }, html2canvas: { scale: 2, useCORS: true, scrollX: 0, scrollY: 0 }, jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' } };
       window.html2pdf().set(opt).from(element).save().then(async () => {
         element.classList.add('hidden'); element.classList.add('print:block'); setIsSubmitting(false);
         if (user && user.uid) {
